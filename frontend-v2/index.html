@@ -82,6 +82,14 @@
 
     <!-- HERO -->
     <section class="hero-section" id="inicio">
+      <!-- Feria Virtual del Décimo (9–16 dic 2026): reemplaza el video de portada.
+           El 17 de diciembre (hora Panamá) vuelve solo el video. Vista previa: ?feria=1 · ocultar: ?feria=0 -->
+      <a class="hero-promo" href="#proyectos" aria-label="Feria Virtual del Décimo, del 9 al 16 de diciembre: ver modelos Roble, Cerezo, Granada y Olivo">
+        <picture>
+          <source media="(max-width: 767px)" srcset="/assets/images/hero/feria-decimo-mobile.webp">
+          <img src="/assets/images/hero/feria-decimo-desktop.webp" alt="Feria Virtual del Décimo, del 09 al 16 de diciembre. Modelos Roble, Cerezo, Granada y Olivo." width="1774" height="887" class="hero-promo__img" fetchpriority="high">
+        </picture>
+      </a>
       <div class="hero">
         <video class="hero__bg" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/assets/images/hero/hero-casa-poster.webp" fetchpriority="high" aria-label="Video principal de Provivir Panamá">
           <source src="/assets/images/hero/hero-casa-mobile.mp4" type="video/mp4" media="(max-width: 767px)">
@@ -101,6 +109,23 @@
         </div>
       </div>
     </section>
+    <script>
+      (function feriaDecimo() {
+        var END = new Date('2026-12-17T00:00:00-05:00').getTime();
+        var flag = new URLSearchParams(location.search).get('feria');
+        var active = flag === '1' || (flag !== '0' && Date.now() < END);
+        var section = document.getElementById('inicio');
+        if (!active || !section) return;
+        section.classList.add('is-promo');
+        // No descargar el video mientras se muestra el banner
+        var video = section.querySelector('video.hero__bg');
+        if (video) {
+          video.removeAttribute('autoplay');
+          video.querySelectorAll('source').forEach(function (src) { src.remove(); });
+          video.load();
+        }
+      })();
+    </script>
 
     <!-- ABOUT -->
     <section class="about section" id="quienes-somos">
