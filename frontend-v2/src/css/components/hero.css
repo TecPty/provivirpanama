@@ -180,3 +180,28 @@
     padding-inline: 20px;
   }
 }
+/* --------------------------------------------------------------------------
+   Banner Feria Virtual del Décimo (9–16 dic 2026)
+   Se activa con la clase .is-promo (script en index.html). Se ve completo,
+   sin recortes, y reemplaza al video mientras dura la feria.
+   -------------------------------------------------------------------------- */
+.hero-promo {
+  display: none;
+}
+
+.hero-section.is-promo .hero-promo {
+  display: block;
+  line-height: 0;
+  background: #0F2740;
+}
+
+.hero-section.is-promo .hero {
+  display: none;
+}
+
+.hero-promo__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+}
