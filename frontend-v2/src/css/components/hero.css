@@ -192,7 +192,18 @@
 .hero-section.is-promo .hero-promo {
   display: block;
   line-height: 0;
-  background: #0F2740;
+  width: min(88%, 1200px);
+  margin: 0 auto 24px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(15, 39, 64, 0.18);
+}
+
+@media (max-width: 600px) {
+  .hero-section.is-promo .hero-promo {
+    width: calc(100% - 32px);
+    border-radius: 12px;
+  }
 }
 
 .hero-section.is-promo .hero {
