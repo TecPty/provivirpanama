@@ -205,3 +205,29 @@
   height: auto;
   aspect-ratio: 2 / 1;
 }
+
+/* --------------------------------------------------------------------------
+   Saludo de Navidad (hasta el 6 ene 2027)
+   Se activa con la clase .is-navidad (script en index.html). El video se ve
+   completo, sin recortes, y reemplaza al video normal mientras dura.
+   -------------------------------------------------------------------------- */
+.hero-navidad {
+  display: none;
+}
+
+.hero-section.is-navidad .hero-navidad {
+  display: block;
+  line-height: 0;
+  background: #0F2740;
+}
+
+.hero-section.is-navidad .hero {
+  display: none;
+}
+
+.hero-navidad__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
